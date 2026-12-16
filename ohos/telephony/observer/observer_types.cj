@@ -22,6 +22,9 @@ import ohos.telephony.call.CallState
 import ohos.telephony.sim.{CardType, SimState}
 import std.deriving.Derive
 
+/**
+ * Enumerates SIM card types and states.
+ */
 @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
 public class SimStateData {
     private let simStateDataImpl: SimStateDataImpl
@@ -30,18 +33,27 @@ public class SimStateData {
         this.simStateDataImpl = SimStateDataImpl(cardType, state, reason)
     }
 
+    /**
+     * SIM card type.
+     */
     @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     public mut prop cardType: CardType {
         get() { this.simStateDataImpl.cardType }
         set(value) { this.simStateDataImpl.cardType = value }
     }
 
+    /**
+     * SIM card state.
+     */
     @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     public mut prop state: SimState {
         get() { this.simStateDataImpl.state }
         set(value) { this.simStateDataImpl.state = value }
     }
 
+    /**
+     * SIM card lock type.
+     */
     @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     public mut prop reason: LockReason {
         get() { this.simStateDataImpl.reason }
@@ -49,6 +61,9 @@ public class SimStateData {
     }
 }
 
+/**
+ * Defines information about the call status.
+ */
 @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
 public class CallStateInfo {
     private let callStateInfoImpl: CallStateInfoImpl
@@ -57,12 +72,18 @@ public class CallStateInfo {
         this.callStateInfoImpl = CallStateInfoImpl(state, number)
     }
 
+    /**
+     * Call type.
+     */
     @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     public mut prop state: CallState {
         get() { this.callStateInfoImpl.state }
         set(value) { this.callStateInfoImpl.state = value }
     }
 
+    /**
+     * Phone number.
+     */
     @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     public mut prop number: String {
         get() { this.callStateInfoImpl.number }
@@ -70,6 +91,9 @@ public class CallStateInfo {
     }
 }
 
+/**
+ * Defines event subscription parameters.
+ */
 @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
 public class ObserverOptions {
     private let observerOptionsImpl: ObserverOptionsImpl
@@ -79,6 +103,12 @@ public class ObserverOptions {
         this.observerOptionsImpl = ObserverOptionsImpl(slotId ?? 0)
     }
 
+    /**
+     * Card slot ID.
+     *
+     * - **0**: card slot 1.
+     * - **1**: card slot 2.
+     */
     @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     public mut prop slotId: Int32 {
         get() { this.observerOptionsImpl.slotId }
@@ -86,34 +116,100 @@ public class ObserverOptions {
     }
 }
 
+/**
+ * Enumerates SIM card lock types.
+ */
 @Derive[ToString, Equatable]
 @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
 public enum LockReason {
+    /**
+     * No lock.
+     */
     @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     SimNone
-    | @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
+    |
+
+    /**
+     * PIN lock.
+     */
+    @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     SimPin
-    | @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
+    |
+
+    /**
+     * PUK lock.
+     */
+    @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     SimPuk
-    | @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
+    |
+
+    /**
+     * Network PIN lock.
+     */
+    @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     SimPnPin
-    | @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
+    |
+
+    /**
+     * Network PUK lock.
+     */
+    @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     SimPnPuk
-    | @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
+    |
+
+    /**
+     * Subnet PIN lock.
+     */
+    @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     SimPuPin
-    | @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
+    |
+
+    /**
+     * Subnet PUK lock.
+     */
+    @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     SimPuPuk
-    | @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
+    |
+
+    /**
+     * Service provider PIN lock.
+     */
+    @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     SimPpPin
-    | @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
+    |
+
+    /**
+     * Service provider PUK lock.
+     */
+    @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     SimPpPuk
-    | @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
+    |
+
+    /**
+     * Organization PIN lock.
+     */
+    @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     SimPcPin
-    | @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
+    |
+
+    /**
+     * Organization PUK lock.
+     */
+    @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     SimPcPuk
-    | @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
+    |
+
+    /**
+     * SIM PIN lock.
+     */
+    @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     SimSimPin
-    | @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
+    |
+
+    /**
+     * SIM PUK lock.
+     */
+    @!APILevel[since: "26.1.0", syscap: "SystemCapability.Telephony.StateRegistry"]
     SimSimPuk
     | ...
 
